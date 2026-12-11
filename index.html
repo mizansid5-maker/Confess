@@ -1,0 +1,361 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ilma ke liye</title>
+<meta name="claude:search" content="A soft, handwritten-style apology letter page. The reader opens an envelope, reads a sorry note, joins stars into a heart in a night sky, flips cards about why she matters, tries to measure love on a slider, writes what hurt her and sends her answers over WhatsApp. Like a digital love letter or sorry card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: one narrow letter column; a full-width night-sky band in the middle where stars join into a heart */
+:root{
+  --bg:#f7e9ee; --paper:#fffafb; --ink:#3b1f33; --soft:#7a5a6e; --rose:#c2386b; --rose-2:#f3c6d6; --line:#ead2dc;
+  --night:#1b1030; --night-2:#33194a; --star:#ffe7f0; --gold:#ffcf8a;
+  --hand:"Kalam","Comic Sans MS",cursive; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1f1320; --paper:#2b1b2c; --ink:#f6e6ee; --soft:#c7a9ba; --rose:#ff7aa5; --rose-2:#4a2840; --line:#3e2a3d;
+  --night:#120a20; --night-2:#2a1440; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f1320; --paper:#2b1b2c; --ink:#f6e6ee; --soft:#c7a9ba; --rose:#ff7aa5; --rose-2:#4a2840; --line:#3e2a3d;
+  --night:#120a20; --night-2:#2a1440; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;padding-block:32px 64px;overflow-x:hidden}
+.col{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:30px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--hand);font-weight:700;line-height:1.2;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(2.4rem,9vw,3.4rem)}
+h2{font-size:clamp(1.6rem,6vw,2.1rem)}
+p{margin:0}
+.hand{font-family:var(--hand)}
+.muted{color:var(--soft)}
+section{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--rose)}
+
+/* ambient petals */
+canvas#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+main,.col{position:relative;z-index:1}
+
+/* envelope */
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px}
+.env{position:relative;width:min(280px,80vw);aspect-ratio:3/2;max-width:100%;cursor:pointer;border:0;background:none;padding:0;margin-top:8px;perspective:700px}
+.env:focus-visible{outline:3px solid var(--rose);outline-offset:6px;border-radius:8px}
+.env .body{position:absolute;inset:0;background:var(--rose);border-radius:10px;box-shadow:0 14px 30px -12px rgba(120,20,60,.45)}
+.env .card{position:absolute;left:8%;right:8%;top:10%;bottom:6%;background:var(--paper);border-radius:6px;transition:transform .7s .35s ease;
+  display:grid;place-items:center;font-family:var(--hand);color:var(--rose);font-size:1.2rem}
+.env .front{position:absolute;inset:0;background:var(--rose);clip-path:polygon(0 30%,50% 70%,100% 30%,100% 100%,0 100%);border-radius:10px;z-index:3;filter:brightness(1.05)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:var(--rose);filter:brightness(.86);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;border-radius:10px 10px 0 0;z-index:4}
+.env .seal{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:5;width:54px;height:54px;border-radius:50%;
+  background:var(--paper);display:grid;place-items:center;transition:opacity .3s;animation:beat 1.6s ease-in-out infinite}
+.env .seal svg{width:28px;height:28px;color:var(--rose)}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;animation:none}
+.env.open .card{transform:translateY(-55%)}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}15%{transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}}
+
+/* letter */
+.letter{background:var(--paper);border-radius:14px;padding:28px 24px;border:1px solid var(--line);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px);background-position:0 18px;
+  box-shadow:0 20px 40px -28px rgba(120,20,60,.5)}
+.letter p{font-family:var(--hand);font-size:1.22rem;line-height:32px;margin-bottom:32px;transition:opacity .7s ease,transform .7s ease}
+.letter p:last-child{margin-bottom:0}
+.closed .letter p{opacity:.3;transform:translateY(4px)}
+.letter mark{background:linear-gradient(transparent 55%,var(--rose-2) 55%);color:inherit;padding:0 2px}
+.sign{text-align:right;color:var(--rose)}
+
+/* night sky band */
+.sky{background:radial-gradient(120% 90% at 50% 0%,var(--night-2),var(--night));color:var(--star);padding-block:48px;position:relative;overflow:hidden}
+.sky h2{color:var(--star)}
+.sky .eyebrow{color:var(--gold)}
+.sky p{color:var(--star);opacity:.9}
+.skybox{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1/0.9}
+.skybox svg{width:100%;height:100%;display:block;overflow:visible}
+.skybox .s{fill:var(--star);animation:tw 3s ease-in-out infinite}
+.skybox .bg{fill:var(--star);opacity:.5}
+.skybox path.link{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;filter:drop-shadow(0 0 4px var(--gold))}
+.skybox.joined path.link{animation:draw 3.2s ease forwards}
+.skybox .name{fill:var(--gold);font-family:var(--hand);font-size:34px;opacity:0;transition:opacity 1s 2.8s}
+.skybox.joined .name{opacity:1}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sky .btn.primary{background:var(--gold);color:#3a1a2a}
+.years{font-family:var(--hand);font-size:1.25rem;line-height:1.7}
+
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flip{display:block;perspective:900px;cursor:pointer;min-height:170px;-webkit-tap-highlight-color:transparent;user-select:none}
+.flip .in,.flip .f,.flip .b{display:flex}
+.flip .in{display:block}
+.flip:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:14px}
+.flip .in{position:relative;width:100%;height:100%;min-height:170px;transition:transform .7s ease;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.flip .f{background:var(--rose);color:#fff}
+.flip .f strong{font-family:var(--hand);font-size:1.7rem;line-height:1.1}
+.flip .f small{opacity:.85;font-weight:600}
+.flip .b{background:var(--paper);border:1.5px solid var(--line);transform:rotateY(180deg);font-family:var(--hand);font-size:1.08rem;line-height:1.45;justify-content:center}
+@media (max-width:440px){.cards{grid-template-columns:minmax(0,1fr)}.flip,.flip .in{min-height:140px}}
+
+/* meter */
+.meter{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+input[type=range]{width:100%;accent-color:var(--rose);height:28px}
+.meterout{font-family:var(--hand);font-size:1.4rem;color:var(--rose);min-height:2.2em}
+.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft);font-weight:700}
+
+/* chips & form */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:.95rem;transition:all .2s}
+.chip input:checked+label{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+textarea{width:100%;min-height:110px;resize:vertical;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:14px;font-family:var(--hand);font-size:1.15rem;line-height:1.5}
+textarea:focus{outline:none;border-color:var(--rose)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-weight:700}
+
+.promise{background:var(--rose-2);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.promise ul{margin:0;padding-left:1.1em;font-family:var(--hand);font-size:1.18rem}
+.promise li{margin:4px 0}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{appearance:none;border:0;border-radius:999px;padding:13px 24px;font-family:var(--body);font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.primary{background:var(--rose);color:#fff}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{font-size:.92rem;white-space:pre-wrap}
+
+.final{text-align:center;align-items:center;padding:30px 20px;background:var(--paper);border-radius:14px;border:1px solid var(--line)}
+.final .btns{justify-content:center}
+#reply{font-family:var(--hand);font-size:1.35rem;min-height:1.6em;color:var(--rose)}
+canvas#hearts{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.skybox path.link{stroke-dashoffset:0}.skybox .name{opacity:1}}
+</style>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<main id="page" class="closed">
+
+  <div class="col">
+    <header class="hero">
+      <h1>Ilma, ek minute?</h1>
+      <p class="muted">Ek chitthi hai tumhare liye. Khol ke dekho.</p>
+      <button class="env" id="env" aria-label="Chitthi kholo">
+        <span class="body"></span>
+        <span class="card">tumhare liye</span>
+        <span class="front"></span>
+        <span class="flap"></span>
+        <span class="seal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>
+      </button>
+      <p class="muted hand" id="tapHint">tap karo</p>
+    </header>
+
+    <article class="letter" id="letter">
+      <p>Meri Ilma,</p>
+      <p>Jab aapne pucha ki koi ladki friend hai, maine seedha "haan hai, mahine do mahine mein baat ho jaati hai" bol diya. Bolte waqt maine socha hi nahi ki tumhe sun ke kaisa lagega. Tumhara naraaz hona bilkul jaayaz hai.</p>
+      <p>Ek baat jo shayad maine kabhi theek se boli nahi: <mark>kai saalon baad koi aisa mila hai jis pe itna bharosa hai.</mark> Itne saal maine kisi ke saamne khud ko poori tarah khola nahi. Phir aap aayi, aur sab aasaan lagne laga.</p>
+      <p>Aapse baat karke jo sukoon milta hai, wo kahin aur nahi milta. Din kaisa bhi gaya ho, tumhara ek message aur sab theek lagta hai. Main aapko bahut maanta hoon, shayad jitna tum sochti ho usse bhi zyada.</p>
+      <p>Isliye neeche maine tumse kuch pucha hai. Jo bhi bura laga, sab likh do. Jo aap likhogi, wo main nahi karunga. Pakka.</p>
+      <p class="sign">sirf aapka</p>
+    </article>
+  </div>
+
+  <section class="sky" aria-labelledby="skyh">
+    <div class="col">
+      <span class="eyebrow">Kai saalon baad</span>
+      <h2 id="skyh">Bahut taare the, par koi jud nahi raha tha</h2>
+      <p class="years">Saalon tak kisi k pass nhi gaya. Kisi pe poora bharosa nahi kar paaya. Phir aap aayi, aur sab ek shakal mein aa gaya.</p>
+      <div class="skybox" id="skybox">
+        <svg viewBox="0 0 400 360" role="img" aria-label="Taare jo jud kar dil banate hain">
+          <g id="bgstars"></g>
+          <path class="link" id="link"></path>
+          <g id="stars"></g>
+          <text class="name" x="200" y="190" text-anchor="middle">Ilma</text>
+        </svg>
+      </div>
+      <div class="btns" style="justify-content:center"><button class="btn primary" id="joinBtn" type="button">Taare jodo</button></div>
+    </div>
+  </section>
+
+  <div class="col">
+    <section aria-labelledby="whyh">
+      <span class="eyebrow">Tap karke palatiye</span>
+      <h2 id="whyh">Tum kyun itni khaas ho</h2>
+      <div class="cards">
+        <div class="flip" role="button" tabindex="0" aria-pressed="false"><span class="in"><span class="f"><strong>Bharosa</strong><small>palatiye</small></span><span class="b">Saalon baad kisi pe aankh band karke bharosa kiya hai. Wo aap ho.</span></span></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false"><span class="in"><span class="f"><strong>Sukoon</strong><small>palatiye</small></span><span class="b">Aapse baat karke dil halka ho jaata hai. Ghanton baat karun, phir bhi kam lagti hai.</span></span></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false"><span class="in"><span class="f"><strong>Sach</strong><small>palatiye</small></span><span class="b">Aapse kuch chhupana nahi chahta. Isiliye sach bola, bas tareeka galat tha.</span></span></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false"><span class="in"><span class="f"><strong>Pehli jagah</strong><small>palatiye</small></span><span class="b">Meri zindagi mein aapki jagah koi nahi le sakta. Na aaj, na kabhi.</span></span></div>
+      </div>
+    </section>
+
+    <section class="meter" aria-labelledby="meterh">
+      <span class="eyebrow">Naap ke dekho</span>
+      <h2 id="meterh">Main aapko kitna maanta hoon?</h2>
+      <input type="range" id="love" min="0" max="100" value="20" aria-describedby="meterout">
+      <div class="scale"><span>thoda</span><span>bahut</span><span>hadd se zyada</span></div>
+      <p class="meterout" id="meterout">Aur khiskao...</p>
+    </section>
+
+    <section aria-labelledby="q1">
+      <span class="eyebrow">Sach sach batana</span>
+      <h2 id="q1">Kya sabse zyada bura laga?</h2>
+      <div class="chips" id="hurts">
+        <div class="chip"><input type="checkbox" id="h1" value="Ki maine pehle khud nahi bataya"><label for="h1">Pehle khud nahi bataya</label></div>
+        <div class="chip"><input type="checkbox" id="h2" value="Ki maine itne casually bol diya"><label for="h2">Itne casually bol diya</label></div>
+        <div class="chip"><input type="checkbox" id="h3" value="Ki main us ladki se baat karta hoon"><label for="h3">Us ladki se baat karna</label></div>
+        <div class="chip"><input type="checkbox" id="h4" value="Ki mujhe tumhari feelings ka khayal nahi aaya"><label for="h4">Meri feelings ka khayal nahi</label></div>
+        <div class="chip"><input type="checkbox" id="h5" value="Ki main tumhe kam time deta hoon"><label for="h5">Mujhe kam time milta hai</label></div>
+      </div>
+      <div class="field">
+        <label for="other">Aur kuch jo dil mein hai? Sab likh digiye, main sun raha hoon.</label>
+        <textarea id="other" placeholder="Jo bhi pareshan karta hai, yahan likho..."></textarea>
+      </div>
+    </section>
+
+    <section aria-labelledby="q2">
+      <span class="eyebrow">Aage se</span>
+      <h2 id="q2">Aap mujhse kya chahti ho?</h2>
+      <div class="chips" id="wants">
+        <div class="chip"><input type="checkbox" id="w1" value="Kisi bhi ladki se baat ho, toh aapko pehle bataunga"><label for="w1">Sab kuch pehle batana</label></div>
+        <div class="chip"><input type="checkbox" id="w2" value="Us ladki se baat band kar dunga"><label for="w2">Us se baat band</label></div>
+        <div class="chip"><input type="checkbox" id="w3" value="Aapko roz time dunga, chahe kitna bhi busy rahoon"><label for="w3">Roz mera time</label></div>
+        <div class="chip"><input type="checkbox" id="w4" value="Kuch bhi bolne se pehle sochunga ki aapko kaisa lagega"><label for="w4">Bolne se pehle sochna</label></div>
+        <div class="chip"><input type="checkbox" id="w5" value="Kuch bhi chhupaunga nahi"><label for="w5">Kuch na chhupana</label></div>
+      </div>
+      <div class="field">
+        <label for="wish">Koi aur shart? Jo bhi ho, manzoor.</label>
+        <textarea id="wish" placeholder="Apni shart likho..."></textarea>
+      </div>
+    </section>
+
+    <section class="promise" aria-live="polite">
+      <span class="eyebrow">Mera wada</span>
+      <ul id="promiseList"></ul>
+    </section>
+
+    <section>
+      <h2>Mujhe bhej do</h2>
+      <p class="muted">Ek tap mein Aapka jawab WhatsApp pe mere paas aa jayenge.</p>
+      <div class="btns">
+        <a class="btn primary" id="sendWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp pe bhejiye</a>
+        <button class="btn ghost" id="copyBtn" type="button">Copy kariye</button>
+      </div>
+      <p class="note muted" id="copyMsg"></p>
+    </section>
+
+    <section class="final">
+      <h2>Toh... maaf kar denge?</h2>
+      <div class="btns">
+        <button class="btn primary" id="yes" type="button">Haan, kar diya</button>
+        <button class="btn ghost" id="notyet" type="button">Abhi nahi</button>
+      </div>
+      <p id="reply" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* Apna WhatsApp number yahan daalo, country code ke saath, bina + ke. Jaise "919876543210" */
+const PHONE = "919519881210";
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* envelope */
+const page = document.getElementById('page'), env = document.getElementById('env');
+env.addEventListener('click', () => {
+  env.classList.add('open');
+  const ps = [...document.querySelectorAll('.letter p')];
+  ps.forEach((p,i) => setTimeout(() => { if(i===0) page.classList.remove('closed'); }, 0));
+  document.getElementById('tapHint').textContent = 'ab neeche padho';
+  setTimeout(() => document.getElementById('letter').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}), 900);
+});
+document.querySelectorAll('.letter p').forEach((p,i) => p.style.transitionDelay = (i*0.35)+'s');
+
+/* stars forming a heart */
+const NS='http://www.w3.org/2000/svg';
+const pts=[];
+for(let i=0;i<14;i++){
+  const t=(i/14)*Math.PI*2;
+  const x=16*Math.pow(Math.sin(t),3), y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  const jx=(Math.sin(i*7.3)*3), jy=(Math.cos(i*5.1)*3);
+  pts.push([200+x*9.5+jx, 175+y*9.5+jy]);
+}
+const starG=document.getElementById('stars'), bgG=document.getElementById('bgstars');
+pts.forEach((p,i)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',3.2);c.setAttribute('class','s');c.style.animationDelay=(i*0.21)+'s';starG.appendChild(c);});
+for(let i=0;i<60;i++){const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',(Math.abs(Math.sin(i*12.9898)*43758.5453)%1)*400);c.setAttribute('cy',(Math.abs(Math.sin(i*78.233)*12345.678)%1)*360);
+  c.setAttribute('r',0.6+(i%3)*0.4);c.setAttribute('class','bg');bgG.appendChild(c);}
+document.getElementById('link').setAttribute('d','M'+pts.map(p=>p.join(',')).join(' L')+' Z');
+document.getElementById('joinBtn').addEventListener('click',e=>{
+  const sb=document.getElementById('skybox');sb.classList.remove('joined');void sb.offsetWidth;sb.classList.add('joined');
+  e.currentTarget.textContent='Ye tum ho';
+});
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(f=>{
+  const flip=()=>{const on=f.classList.toggle('on');f.setAttribute('aria-pressed',on);};
+  f.addEventListener('click',flip);
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+});
+
+/* love meter */
+const lines=[[0,"Aur khiskao..."],[25,"Thoda sa? Bilkul nahi."],[50,"Bahut. Par abhi bhi kam hai."],[75,"Hadd se zyada ke paas..."],[95,"Ye meter chhota pad gaya. Isse bhi kahin zyada."]];
+const love=document.getElementById('love'), mo=document.getElementById('meterout');
+love.addEventListener('input',()=>{const v=+love.value;let t=lines[0][1];lines.forEach(([k,s])=>{if(v>=k)t=s});mo.textContent=t;
+  if(v>=95&&!reduce) burst(18);});
+
+/* form */
+const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value);
+function buildMessage(){
+  const hurts=checked('hurts'), wants=checked('wants');
+  const other=document.getElementById('other').value.trim(), wish=document.getElementById('wish').value.trim();
+  let m="Mujhe bura laga:\n"+(hurts.length?hurts.map(h=>"- "+h).join("\n"):"- (kuch chuna nahi)");
+  if(other) m+="\n\nDil ki baat:\n"+other;
+  m+="\n\nAage se tum ye karoge:\n"+(wants.length?wants.map(w=>"- "+w).join("\n"):"- (kuch chuna nahi)");
+  if(wish) m+="\n- "+wish;
+  return m;
+}
+function renderPromise(){
+  const items=[...checked('wants')], wish=document.getElementById('wish').value.trim(); if(wish) items.push(wish);
+  const ul=document.getElementById('promiseList'); ul.innerHTML='';
+  if(!items.length){const li=document.createElement('li');li.className='muted';li.textContent='Upar jo chunogi, wo yahan mera wada ban jayega.';ul.appendChild(li);}
+  items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+  const text=encodeURIComponent(buildMessage());
+  document.getElementById('sendWa').href=PHONE?`https://wa.me/${PHONE}?text=${text}`:`https://wa.me/?text=${text}`;
+}
+document.addEventListener('input',renderPromise);document.addEventListener('change',renderPromise);renderPromise();
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const msg=buildMessage(), out=document.getElementById('copyMsg');
+  try{navigator.clipboard.writeText(msg).then(()=>out.textContent='Copy ho gaya. Ab mujhe paste karke bhej do.',()=>out.textContent=msg);}catch(e){out.textContent=msg;}
+});
+document.getElementById('notyet').addEventListener('click',()=>{document.getElementById('reply').textContent='Theek hai. Jitna time chahiye lo, main yahin hoon.';});
+
+/* hearts burst */
+const cv=document.getElementById('hearts'), cx=cv.getContext('2d');
+let parts=[], running=false;
+function heart(c,x,y,s,col,a){c.save();c.globalAlpha=a;c.fillStyle=col;c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,3);c.bezierCurveTo(-6,-2,-3,-8,0,-4);c.bezierCurveTo(3,-8,6,-2,0,3);c.fill();c.restore();}
+function size(){[cv,pc].forEach(c=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;});}
+const cols=['#c2386b','#ff7aa5','#f3a1bd','#e0527f'];
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/40)*0.8;p.a-=0.004;heart(cx,p.x,p.y,p.s,p.c,Math.max(p.a,0));});
+  parts=parts.filter(p=>p.a>0); if(parts.length) requestAnimationFrame(tick); else {running=false;cx.clearRect(0,0,cv.width,cv.height);}}
+function burst(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:cv.height+Math.random()*cv.height*0.4,v:(1.5+Math.random()*3)*devicePixelRatio,s:(2+Math.random()*3)*devicePixelRatio,c:cols[i%4],a:1});
+  if(!running){running=true;tick();}}
+document.getElementById('yes').addEventListener('click',()=>{document.getElementById('reply').textContent='Thank you, Ilma. Har wada nibhaunga.';if(!reduce)burst(80);});
+
+/* ambient petals */
+const pc=document.getElementById('petals'), px=pc.getContext('2d');
+size(); addEventListener('resize',size);
+const petals=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),v:0.0006+Math.random()*0.0008,s:2+Math.random()*2,r:Math.random()*6}));
+function drift(){px.clearRect(0,0,pc.width,pc.height);
+  petals.forEach(p=>{p.y+=p.v;p.r+=0.01;if(p.y>1.05){p.y=-0.05;p.x=Math.random();}
+    heart(px,(p.x+Math.sin(p.r)*0.02)*pc.width,p.y*pc.height,p.s*devicePixelRatio,'#e58aa9',0.5);});
+  requestAnimationFrame(drift);}
+if(!reduce) drift();
+</script>
+
+</body></html>
